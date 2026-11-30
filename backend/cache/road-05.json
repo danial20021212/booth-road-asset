@@ -2,7 +2,7 @@
   {
     "label": "bus stop",
     "box_2d": [
-      298,
+      300,
       193,
       520,
       323
@@ -13,63 +13,50 @@
     "confidence": 0.96
   },
   {
-    "label": "traffic sign",
+    "label": "traffic island",
     "box_2d": [
-      314,
-      340,
-      336,
-      347
+      414,
+      211,
+      1000,
+      427
     ],
-    "shape": "circle",
-    "main_color": "red",
-    "category": "regulatory_prohibitive",
-    "confidence": 0.78
-  },
-  {
-    "label": "traffic sign",
-    "box_2d": [
-      311,
-      424,
-      326,
-      434
-    ],
-    "shape": "rectangle",
-    "main_color": "blue",
-    "category": "informative",
-    "confidence": 0.74
+    "shape": null,
+    "main_color": null,
+    "category": null,
+    "confidence": 0.92
   },
   {
     "label": "straight arrow road marking",
     "box_2d": [
-      408,
-      549,
-      441,
-      572
+      406,
+      550,
+      442,
+      574
     ],
     "shape": null,
     "main_color": null,
     "category": null,
-    "confidence": 0.91
+    "confidence": 0.9
   },
   {
     "label": "right and straight arrow road marking",
     "box_2d": [
-      411,
-      595,
+      408,
+      594,
       441,
-      634
+      632
     ],
     "shape": null,
     "main_color": null,
     "category": null,
-    "confidence": 0.89
+    "confidence": 0.88
   },
   {
     "label": "right turn arrow road marking",
     "box_2d": [
       411,
-      661,
-      431,
+      658,
+      434,
       691
     ],
     "shape": null,
@@ -78,16 +65,120 @@
     "confidence": 0.87
   },
   {
-    "label": "traffic island",
+    "label": "left and straight arrow road marking",
     "box_2d": [
-      417,
-      224,
-      1000,
-      428
+      777,
+      134,
+      886,
+      206
     ],
     "shape": null,
     "main_color": null,
     "category": null,
-    "confidence": 0.92
+    "confidence": 0.72
+  },
+  {
+    "label": "traffic sign",
+    "box_2d": [
+      314,
+      339,
+      340,
+      348
+    ],
+    "shape": "circle",
+    "main_color": "red",
+    "category": "regulatory_prohibitive",
+    "confidence": 0.82
+  },
+  {
+    "label": "traffic sign",
+    "box_2d": [
+      311,
+      427,
+      332,
+      436
+    ],
+    "shape": "rectangle",
+    "main_color": "blue",
+    "category": "informative",
+    "confidence": 0.75
+  },
+  {
+    "label": "streetlight",
+    "box_2d": [
+      117,
+      761,
+      355,
+      774
+    ],
+    "shape": null,
+    "main_color": null,
+    "category": null,
+    "confidence": 0.88
+  },
+  {
+    "label": "streetlight",
+    "box_2d": [
+      171,
+      626,
+      333,
+      637
+    ],
+    "shape": null,
+    "main_color": null,
+    "category": null,
+    "confidence": 0.84
+  },
+  {
+    "label": "streetlight",
+    "box_2d": [
+      199,
+      698,
+      340,
+      707
+    ],
+    "shape": null,
+    "main_color": null,
+    "category": null,
+    "confidence": 0.8
+  },
+  {
+    "label": "streetlight",
+    "box_2d": [
+      167,
+      556,
+      329,
+      567
+    ],
+    "shape": null,
+    "main_color": null,
+    "category": null,
+    "confidence": 0.83
+  },
+  {
+    "label": "streetlight",
+    "box_2d": [
+      171,
+      427,
+      341,
+      435
+    ],
+    "shape": null,
+    "main_color": null,
+    "category": null,
+    "confidence": 0.81
+  },
+  {
+    "label": "streetlight",
+    "box_2d": [
+      85,
+      279,
+      310,
+      304
+    ],
+    "shape": null,
+    "main_color": null,
+    "category": null,
+    "confidence": 0.84
   }
 ]

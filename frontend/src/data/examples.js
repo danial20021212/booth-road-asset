@@ -26,6 +26,9 @@ export const EXAMPLES = {
   "feeder pillar": files("feeder-pillar", 1),
   "bus stop": files("bus-stop", 1),
   "traffic island": files("traffic-island", 1),
+  "flexible bollard": files("flexible-bollard", 1),
+  streetlight: files("streetlight", 1),
+  guardrail: files("guardrail", 1),
 
   // Road defects
   potholes: files("pothole"),

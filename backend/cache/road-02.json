@@ -1,93 +1,145 @@
 [
   {
+    "label": "guardrail",
+    "box_2d": [
+      354,
+      0,
+      495,
+      241
+    ],
+    "shape": null,
+    "main_color": null,
+    "category": null,
+    "confidence": 0.99
+  },
+  {
     "label": "traffic sign",
     "box_2d": [
-      271,
+      273,
       258,
-      314,
-      293
+      309,
+      292
     ],
     "shape": "rectangle",
     "main_color": "blue",
     "category": "informative",
-    "confidence": 0.96
+    "confidence": 0.98
   },
   {
     "label": "traffic sign",
     "box_2d": [
       244,
-      333,
+      334,
       286,
       353
     ],
     "shape": "rectangle",
     "main_color": "yellow",
     "category": "warning",
-    "confidence": 0.96
+    "confidence": 0.99
   },
   {
     "label": "traffic sign",
     "box_2d": [
-      239,
+      237,
       424,
-      274,
+      272,
       439
     ],
     "shape": "rectangle",
     "main_color": "yellow",
     "category": "warning",
-    "confidence": 0.95
+    "confidence": 0.98
   },
   {
     "label": "traffic sign",
     "box_2d": [
-      235,
-      498,
-      265,
+      234,
+      499,
+      263,
       512
     ],
     "shape": "rectangle",
     "main_color": "yellow",
     "category": "warning",
-    "confidence": 0.94
+    "confidence": 0.98
   },
   {
     "label": "traffic sign",
     "box_2d": [
-      239,
+      240,
       706,
-      259,
+      260,
       717
     ],
     "shape": "diamond",
     "main_color": "yellow",
     "category": "warning",
-    "confidence": 0.91
+    "confidence": 0.93
   },
   {
     "label": "traffic sign",
     "box_2d": [
-      259,
-      706,
-      275,
+      261,
+      705,
+      278,
       716
     ],
     "shape": "diamond",
     "main_color": "yellow",
     "category": "warning",
-    "confidence": 0.89
+    "confidence": 0.87
   },
   {
-    "label": "traffic sign",
+    "label": "streetlight",
     "box_2d": [
-      266,
-      697,
-      278,
-      706
+      43,
+      549,
+      274,
+      559
     ],
-    "shape": "rectangle",
-    "main_color": "blue",
-    "category": "informative",
+    "shape": null,
+    "main_color": null,
+    "category": null,
+    "confidence": 0.96
+  },
+  {
+    "label": "streetlight",
+    "box_2d": [
+      165,
+      586,
+      258,
+      594
+    ],
+    "shape": null,
+    "main_color": null,
+    "category": null,
+    "confidence": 0.85
+  },
+  {
+    "label": "streetlight",
+    "box_2d": [
+      134,
+      779,
+      288,
+      787
+    ],
+    "shape": null,
+    "main_color": null,
+    "category": null,
+    "confidence": 0.84
+  },
+  {
+    "label": "streetlight",
+    "box_2d": [
+      185,
+      525,
+      258,
+      530
+    ],
+    "shape": null,
+    "main_color": null,
+    "category": null,
     "confidence": 0.72
   }
 ]

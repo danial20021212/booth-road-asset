@@ -26,6 +26,9 @@ const OTHER = {
   "feeder pillar": { name: "Feeder pillar", color: "#e2e8f0", hint: "Roadside electrical cabinet" },
   "bus stop": { name: "Bus stop", color: "#2dd4bf", hint: "Bus stop sign or shelter" },
   "traffic island": { name: "Traffic island", color: "#f472b6", hint: "Separates traffic flows" },
+  "flexible bollard": { name: "Flexible bollard", color: "#d946ef", hint: "Slim flexible post on the road" },
+  streetlight: { name: "Streetlight", color: "#3b82f6", hint: "Lamp post" },
+  guardrail: { name: "Guardrail", color: "#d97706", hint: "Metal crash barrier" },
 
   // ---------- Road defects ----------
   potholes: { name: "Pothole", color: "#ef4444", hint: "Hole in the road surface" },
@@ -35,8 +38,12 @@ const OTHER = {
   "road patch": { name: "Road patch", color: "#a78bfa", hint: "Repaired section of road" },
   "crack seals": { name: "Crack seal", color: "#4ade80", hint: "Sealant filling a crack" },
 };
-OTHER.pothole = OTHER.potholes; // in case the model answers in the singular
+// In case the model answers in the singular, the plural or a different spelling.
+OTHER.pothole = OTHER.potholes;
 OTHER["crack seal"] = OTHER["crack seals"];
+OTHER["flexible bollards"] = OTHER["flexible bollard"];
+OTHER["street light"] = OTHER.streetlight;
+OTHER["guard rail"] = OTHER.guardrail;
 
 const ARROW = { name: "Road arrow", color: "#a3e635" };
 
@@ -54,6 +61,9 @@ export const ASSET_GROUPS = [
   "feeder pillar",
   "bus stop",
   "traffic island",
+  "flexible bollard",
+  "streetlight",
+  "guardrail",
 ];
 
 export const DEFECT_GROUPS = [
@@ -79,11 +89,11 @@ export const MODES = {
     key: "assets",
     title: "Road Assets",
     blurb: "Signs, traffic lights, road markings, bus stops and more",
-    pills: ["Traffic signs", "Traffic lights", "Road arrows", "Bus stops", "Feeder pillars", "+ more"],
+    pills: ["Traffic signs", "Traffic lights", "Road arrows", "Streetlights", "Guardrails", "+ more"],
     eyebrow: "AI Road Asset Detection",
     selectTitle: "Pick a dashcam frame. Watch the AI find every road asset.",
     readyText:
-      "Our AI will scan this dashcam frame for traffic signs, traffic lights, road markings, feeder pillars, bus stops and more.",
+      "Our AI will scan this dashcam frame for traffic signs, traffic lights, road markings, streetlights, guardrails, bollards, bus stops and more.",
     scanText: "Looking for signs, lights and road markings",
     noun: ["asset", "assets"],
     groups: ASSET_GROUPS,

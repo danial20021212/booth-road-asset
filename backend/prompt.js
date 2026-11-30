@@ -18,6 +18,9 @@ LABELS
 - feeder pillar
 - bus stop
 - traffic island
+- flexible bollard
+- streetlight
+- guardrail
 
 ROAD MARKINGS
 Arrow road markings are white arrows painted flat on the road surface, seen in
@@ -57,6 +60,27 @@ A raised (kerbed) or painted island that separates flows of traffic at junctions
 roundabouts, slip roads and crossings, often with painted kerb stripes, bollards or
 a keep-left sign on it. Box the whole island. Long continuous road medians between
 carriageways are not traffic islands.
+
+FLEXIBLE BOLLARD
+A slim, flexible plastic post fixed to the road surface that bends back when hit, usually
+white, yellow, orange or red with reflective bands. Found along lane dividers, at the edges
+of traffic islands and junctions, and beside cycle lanes. Box each individual post. If posts
+are too close together or too small to separate, box the whole row as one. Traffic cones,
+rigid steel or concrete bollards, and guide posts standing on the roadside verge are not
+flexible bollards.
+
+STREETLIGHT
+A street lighting pole with a lamp head or lamp arm at the top, at the roadside or on the
+median. Box the whole pole from its base to the top of the lamp. A pole with two arms is one
+streetlight. Tall high-mast lights with several lamps at the top also count. Do not box
+electricity or telecom poles without a lamp, traffic light poles, signboard poles or
+camera poles. If a streetlight is too small or far away to tell that it has a lamp, skip it.
+
+GUARDRAIL
+A continuous steel crash barrier made of a corrugated metal rail fixed to short posts, along
+the road edge, on bridges, at bends or on the median. Box each continuous visible run of
+rail, and start a new box where there is a clear gap or the rail ends. Concrete barriers,
+kerbs, walls, fences and pedestrian railings are not guardrails.
 
 SIGN CATEGORIES (only for objects labelled "traffic sign")
 For each traffic sign, identify its shape and main colour, then pick exactly one
@@ -119,7 +143,8 @@ DECISION RULES
    (its own label, no category). A rectangle with a blue, brown or white background
    and text, distances or place names is a "traffic sign" with category informative.
 6. Only box real objects from the LABELS list. Do not box shop signs, billboards,
-   number plates, poles, the back of a sign, or arrows painted on other vehicles.
+   number plates, poles (except streetlights), the back of a sign, or arrows painted on
+   other vehicles.
 7. If a traffic sign is too blurry, too small or cut off to categorise, still box it
    and set its category to unknown. Do not guess.
 

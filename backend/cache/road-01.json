@@ -5,11 +5,76 @@
       146,
       197,
       241,
-      240
+      241
     ],
     "shape": "diamond",
     "main_color": "yellow",
     "category": "warning",
-    "confidence": 1
+    "confidence": 0.99
+  },
+  {
+    "label": "streetlight",
+    "box_2d": [
+      85,
+      579,
+      281,
+      595
+    ],
+    "shape": null,
+    "main_color": null,
+    "category": null,
+    "confidence": 0.96
+  },
+  {
+    "label": "streetlight",
+    "box_2d": [
+      156,
+      543,
+      261,
+      552
+    ],
+    "shape": null,
+    "main_color": null,
+    "category": null,
+    "confidence": 0.91
+  },
+  {
+    "label": "streetlight",
+    "box_2d": [
+      176,
+      533,
+      250,
+      539
+    ],
+    "shape": null,
+    "main_color": null,
+    "category": null,
+    "confidence": 0.85
+  },
+  {
+    "label": "streetlight",
+    "box_2d": [
+      185,
+      527,
+      244,
+      532
+    ],
+    "shape": null,
+    "main_color": null,
+    "category": null,
+    "confidence": 0.78
+  },
+  {
+    "label": "streetlight",
+    "box_2d": [
+      191,
+      523,
+      242,
+      527
+    ],
+    "shape": null,
+    "main_color": null,
+    "category": null,
+    "confidence": 0.7
   }
 ]
