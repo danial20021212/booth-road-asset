@@ -12,13 +12,17 @@ import DetectionList from "./components/DetectionList";
 import Spotlight from "./components/Spotlight";
 import ChallengeModal from "./components/ChallengeModal";
 import UploadBar from "./components/UploadBar";
+import NumberToggle from "./components/NumberToggle";
+import PageControls from "./components/PageControls";
 
 const FRAMES = { assets: IMAGES, defects: DEFECT_IMAGES };
+const PAGE_SIZE = 6; // the grid is 3 x 2
 
 // kind: null (home) -> "assets" | "defects"
 // phase: "select" -> "ready" -> "scanning" -> "result"
 const App = () => {
   const [kind, setKind] = useState(null);
+  const [page, setPage] = useState(0); // which page of frames the grid shows
   const [phase, setPhase] = useState("select");
   const [image, setImage] = useState(null);
   const [ratio, setRatio] = useState(16 / 9);
@@ -26,6 +30,7 @@ const App = () => {
   const [visibleCount, setVisibleCount] = useState(0);
   const [activeGroups, setActiveGroups] = useState(new Set());
   const [selected, setSelected] = useState(null); // detection number (n) or null
+  const [showNumbers, setShowNumbers] = useState(true); // numbers on the boxes
   const [error, setError] = useState("");
   const [challengeOpen, setChallengeOpen] = useState(false);
   const [pickerOpen, setPickerOpen] = useState(false); // the file dialog is open, so don't reset to Home
@@ -59,6 +64,8 @@ const App = () => {
   // Back to the two-button home screen. Also what the idle timer does.
   const goHome = useCallback(() => {
     backToGrid();
+    setShowNumbers(true); // the next visitor starts with numbers on
+    setPage(0);
     setKind(null);
   }, [backToGrid]);
 
@@ -66,6 +73,7 @@ const App = () => {
 
   const chooseKind = (k) => {
     backToGrid();
+    setPage(0);
     setKind(k);
   };
 
@@ -150,12 +158,21 @@ const App = () => {
         ) : onGrid ? (
           <div className="flex h-full flex-col">
             <div className="min-h-0 flex-1">
-              <ImageGrid key={kind} images={FRAMES[kind]} onPick={pick} />
+              <ImageGrid
+                key={`${kind}-${page}`}
+                images={FRAMES[kind].slice(page * PAGE_SIZE, (page + 1) * PAGE_SIZE)}
+                offset={page * PAGE_SIZE}
+                onPick={pick}
+              />
             </div>
-            {/* Pinned under the grid so it stays visible on every page of frames. */}
+            {/* Pinned under the grid: upload on the left, page controls on the right. */}
             <footer className="mt-6 flex items-center justify-between">
               <UploadBar onPhoto={pick} onPickerOpen={setPickerOpen} />
-              {/* page dots and a "Next" arrow can go here later */}
+              <PageControls
+                page={page}
+                pages={Math.ceil(FRAMES[kind].length / PAGE_SIZE)}
+                onChange={setPage}
+              />
             </footer>
           </div>
         ) : (
@@ -169,6 +186,7 @@ const App = () => {
                 detections={shown}
                 selected={selected}
                 onSelect={setSelected}
+                showNumbers={showNumbers}
               />
             </div>
 
@@ -210,11 +228,14 @@ const App = () => {
 
               {phase === "result" && (
                 <>
-                  <div className="flex items-baseline gap-3">
-                    <p className="font-mono text-6xl font-bold text-cyan-400">{revealed.length}</p>
-                    <p className="text-2xl text-slate-300">
-                      road {detections.length === 1 ? cfg.noun[0] : cfg.noun[1]} found
-                    </p>
+                  <div className="flex items-center justify-between gap-3">
+                    <div className="flex items-baseline gap-3">
+                      <p className="font-mono text-6xl font-bold text-cyan-400">{revealed.length}</p>
+                      <p className="text-2xl text-slate-300">
+                        road {detections.length === 1 ? cfg.noun[0] : cfg.noun[1]} found
+                      </p>
+                    </div>
+                    <NumberToggle on={showNumbers} onChange={setShowNumbers} />
                   </div>
 
                   <ClassChips detections={revealed} activeGroups={activeGroups} onToggle={toggleGroup} />
@@ -222,7 +243,7 @@ const App = () => {
                   {selectedDet ? (
                     <Spotlight det={selectedDet} src={image.src} ratio={ratio} />
                   ) : (
-                    <p className="text-lg text-slate-500">Tap a number or a row to zoom in on it</p>
+                    <p className="text-lg text-slate-500">Tap a box or a row to zoom in on it</p>
                   )}
 
                   <DetectionList detections={shown} selected={selected} onSelect={setSelected} />

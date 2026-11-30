@@ -1,0 +1,67 @@
+[
+  {
+    "label": "potholes",
+    "box_2d": [
+      804,
+      514,
+      850,
+      548
+    ],
+    "shape": null,
+    "main_color": null,
+    "category": null,
+    "confidence": 1
+  },
+  {
+    "label": "potholes",
+    "box_2d": [
+      848,
+      913,
+      897,
+      950
+    ],
+    "shape": null,
+    "main_color": null,
+    "category": null,
+    "confidence": 1
+  },
+  {
+    "label": "road patch",
+    "box_2d": [
+      612,
+      503,
+      667,
+      568
+    ],
+    "shape": null,
+    "main_color": null,
+    "category": null,
+    "confidence": 1
+  },
+  {
+    "label": "road patch",
+    "box_2d": [
+      811,
+      461,
+      871,
+      517
+    ],
+    "shape": null,
+    "main_color": null,
+    "category": null,
+    "confidence": 1
+  },
+  {
+    "label": "crocodile crack",
+    "box_2d": [
+      673,
+      517,
+      774,
+      591
+    ],
+    "shape": null,
+    "main_color": null,
+    "category": null,
+    "confidence": 1
+  }
+]

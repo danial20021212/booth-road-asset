@@ -1,11 +1,18 @@
-// Put your selected dashcam frames in /public/images and list them here.
-// `id` is what the Express server receives: POST /api/detect/:id
-// Rename the titles to something visitors will recognise (e.g. a road or area name).
-export const IMAGES = [
-  { id: "road-01", title: "Frame 01", src: "/images/road-01.jpg" },
-  { id: "road-02", title: "Frame 02", src: "/images/road-02.jpg" },
-  { id: "road-03", title: "Frame 03", src: "/images/road-03.jpg" },
-  { id: "road-04", title: "Frame 04", src: "/images/road-04.jpg" },
-  { id: "road-05", title: "Frame 05", src: "/images/road-05.jpg" },
-  { id: "road-06", title: "Frame 06", src: "/images/road-06.jpg" },
-];
+// Road asset frames. Put the images in /public/images as road-01.jpg, road-02.jpg ... road-12.jpg.
+// `id` is what the Express server receives: POST /api/detect/assets/:id
+//
+// COUNT is how many frames to show: 6 per page, so 12 gives two pages.
+// Set it to the number of image files you actually have, so no empty tiles appear.
+const COUNT = 12;
+const EXT = "jpg"; // change if your files are .png
+
+// Optional custom titles, for example { "road-03": "Kuching roundabout" }.
+// Any frame not listed here is called "Frame 03", "Frame 04" and so on.
+const TITLES = {};
+
+const pad = (n) => String(n).padStart(2, "0");
+
+export const IMAGES = Array.from({ length: COUNT }, (_, i) => {
+  const id = `road-${pad(i + 1)}`;
+  return { id, title: TITLES[id] ?? `Frame ${pad(i + 1)}`, src: `/images/${id}.${EXT}` };
+});

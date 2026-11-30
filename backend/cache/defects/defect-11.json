@@ -1,0 +1,41 @@
+[
+  {
+    "label": "potholes",
+    "box_2d": [
+      432,
+      345,
+      519,
+      601
+    ],
+    "shape": null,
+    "main_color": null,
+    "category": null,
+    "confidence": 1
+  },
+  {
+    "label": "road patch",
+    "box_2d": [
+      553,
+      34,
+      801,
+      758
+    ],
+    "shape": null,
+    "main_color": null,
+    "category": null,
+    "confidence": 1
+  },
+  {
+    "label": "crocodile crack",
+    "box_2d": [
+      420,
+      171,
+      909,
+      1000
+    ],
+    "shape": null,
+    "main_color": null,
+    "category": null,
+    "confidence": 1
+  }
+]

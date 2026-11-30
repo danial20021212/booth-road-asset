@@ -1,0 +1,210 @@
+[
+  {
+    "label": "traffic sign",
+    "box_2d": [
+      306,
+      195,
+      400,
+      232
+    ],
+    "shape": "rectangle",
+    "main_color": "yellow",
+    "category": "warning",
+    "confidence": 0.95
+  },
+  {
+    "label": "traffic sign",
+    "box_2d": [
+      206,
+      650,
+      246,
+      673
+    ],
+    "shape": "diamond",
+    "main_color": "yellow",
+    "category": "warning",
+    "confidence": 0.96
+  },
+  {
+    "label": "traffic sign",
+    "box_2d": [
+      247,
+      652,
+      285,
+      673
+    ],
+    "shape": "diamond",
+    "main_color": "yellow",
+    "category": "warning",
+    "confidence": 0.96
+  },
+  {
+    "label": "traffic sign",
+    "box_2d": [
+      262,
+      616,
+      289,
+      640
+    ],
+    "shape": "rectangle",
+    "main_color": "blue",
+    "category": "informative",
+    "confidence": 0.92
+  },
+  {
+    "label": "traffic sign",
+    "box_2d": [
+      269,
+      785,
+      290,
+      796
+    ],
+    "shape": "rectangle",
+    "main_color": "blue",
+    "category": "informative",
+    "confidence": 0.85
+  },
+  {
+    "label": "traffic sign",
+    "box_2d": [
+      269,
+      827,
+      290,
+      833
+    ],
+    "shape": "rectangle",
+    "main_color": "yellow",
+    "category": "warning",
+    "confidence": 0.78
+  },
+  {
+    "label": "traffic sign",
+    "box_2d": [
+      281,
+      875,
+      303,
+      882
+    ],
+    "shape": "rectangle",
+    "main_color": "yellow",
+    "category": "warning",
+    "confidence": 0.78
+  },
+  {
+    "label": "traffic sign",
+    "box_2d": [
+      293,
+      916,
+      315,
+      922
+    ],
+    "shape": "rectangle",
+    "main_color": "yellow",
+    "category": "warning",
+    "confidence": 0.78
+  },
+  {
+    "label": "traffic sign",
+    "box_2d": [
+      308,
+      948,
+      329,
+      954
+    ],
+    "shape": "rectangle",
+    "main_color": "yellow",
+    "category": "warning",
+    "confidence": 0.78
+  },
+  {
+    "label": "straight arrow road marking",
+    "box_2d": [
+      349,
+      475,
+      365,
+      497
+    ],
+    "shape": null,
+    "main_color": null,
+    "category": null,
+    "confidence": 0.92
+  },
+  {
+    "label": "straight arrow road marking",
+    "box_2d": [
+      340,
+      569,
+      353,
+      597
+    ],
+    "shape": null,
+    "main_color": null,
+    "category": null,
+    "confidence": 0.88
+  },
+  {
+    "label": "streetlight",
+    "box_2d": [
+      0,
+      366,
+      383,
+      378
+    ],
+    "shape": null,
+    "main_color": null,
+    "category": null,
+    "confidence": 0.9
+  },
+  {
+    "label": "streetlight",
+    "box_2d": [
+      138,
+      422,
+      276,
+      434
+    ],
+    "shape": null,
+    "main_color": null,
+    "category": null,
+    "confidence": 0.92
+  },
+  {
+    "label": "streetlight",
+    "box_2d": [
+      38,
+      746,
+      308,
+      761
+    ],
+    "shape": null,
+    "main_color": null,
+    "category": null,
+    "confidence": 0.95
+  },
+  {
+    "label": "streetlight",
+    "box_2d": [
+      144,
+      850,
+      311,
+      856
+    ],
+    "shape": null,
+    "main_color": null,
+    "category": null,
+    "confidence": 0.92
+  },
+  {
+    "label": "streetlight",
+    "box_2d": [
+      160,
+      320,
+      232,
+      327
+    ],
+    "shape": null,
+    "main_color": null,
+    "category": null,
+    "confidence": 0.85
+  }
+]

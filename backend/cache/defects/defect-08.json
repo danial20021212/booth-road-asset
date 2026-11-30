@@ -1,0 +1,28 @@
+[
+  {
+    "label": "potholes",
+    "box_2d": [
+      593,
+      318,
+      655,
+      448
+    ],
+    "shape": null,
+    "main_color": null,
+    "category": null,
+    "confidence": 1
+  },
+  {
+    "label": "potholes",
+    "box_2d": [
+      547,
+      603,
+      584,
+      692
+    ],
+    "shape": null,
+    "main_color": null,
+    "category": null,
+    "confidence": 1
+  }
+]

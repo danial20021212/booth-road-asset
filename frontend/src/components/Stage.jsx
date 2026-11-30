@@ -28,7 +28,7 @@ const ScanLine = () => {
 
 // One box. Only a small numbered badge sits on the image, so crowded scenes stay readable.
 // The full name appears for the selected box, and in the side panel list.
-const BoundingBox = ({ det, selected, dimmed, onSelect }) => {
+const BoundingBox = ({ det, selected, dimmed, showNumbers, onSelect }) => {
   const [shown, setShown] = useState(false);
 
   useEffect(() => {
@@ -61,15 +61,18 @@ const BoundingBox = ({ det, selected, dimmed, onSelect }) => {
         boxShadow: selected ? `0 0 0 3px #020617, 0 0 28px 6px ${info.color}aa` : "none",
       }}
     >
-      <span
-        className={`absolute left-1/2 flex -translate-x-1/2 items-center gap-1.5 whitespace-nowrap rounded-full px-2 py-0.5 font-mono text-sm font-bold text-slate-950 ${
-          badgeBelow ? "top-full mt-1" : "bottom-full mb-1"
-        }`}
-        style={{ background: info.color }}
-      >
-        {det.n}
-        {selected && <span className="font-sans">{info.name}</span>}
-      </span>
+      {/* With numbers off, the only tag left is the name on the selected box. */}
+      {(showNumbers || selected) && (
+        <span
+          className={`absolute left-1/2 flex -translate-x-1/2 items-center gap-1.5 whitespace-nowrap rounded-full px-2 py-0.5 font-mono text-sm font-bold text-slate-950 ${
+            badgeBelow ? "top-full mt-1" : "bottom-full mb-1"
+          }`}
+          style={{ background: info.color }}
+        >
+          {showNumbers && det.n}
+          {selected && <span className="font-sans">{info.name}</span>}
+        </span>
+      )}
     </div>
   );
 };
@@ -77,7 +80,7 @@ const BoundingBox = ({ det, selected, dimmed, onSelect }) => {
 // Shows the selected frame and draws the detections on top of it.
 // The box layer hugs the image exactly (no letterbox gaps), so the 0..1
 // coordinates line up at any screen size.
-const Stage = ({ image, ratio, onRatio, phase, detections, selected, onSelect }) => {
+const Stage = ({ image, ratio, onRatio, phase, detections, selected, onSelect, showNumbers = true }) => {
   return (
     <div className="flex h-full w-full items-center justify-center [container-type:size]">
       <div
@@ -106,6 +109,7 @@ const Stage = ({ image, ratio, onRatio, phase, detections, selected, onSelect })
             det={d}
             selected={selected === d.n}
             dimmed={selected !== null && selected !== d.n}
+            showNumbers={showNumbers}
             onSelect={onSelect}
           />
         ))}

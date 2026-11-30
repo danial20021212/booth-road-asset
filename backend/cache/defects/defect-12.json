@@ -1,0 +1,67 @@
+[
+  {
+    "label": "crocodile crack",
+    "box_2d": [
+      261,
+      0,
+      1000,
+      800
+    ],
+    "shape": null,
+    "main_color": null,
+    "category": null,
+    "confidence": 1
+  },
+  {
+    "label": "longitudinal crack",
+    "box_2d": [
+      377,
+      712,
+      1000,
+      804
+    ],
+    "shape": null,
+    "main_color": null,
+    "category": null,
+    "confidence": 1
+  },
+  {
+    "label": "longitudinal crack",
+    "box_2d": [
+      61,
+      803,
+      373,
+      868
+    ],
+    "shape": null,
+    "main_color": null,
+    "category": null,
+    "confidence": 1
+  },
+  {
+    "label": "transverse crack",
+    "box_2d": [
+      247,
+      0,
+      417,
+      1000
+    ],
+    "shape": null,
+    "main_color": null,
+    "category": null,
+    "confidence": 1
+  },
+  {
+    "label": "crocodile crack",
+    "box_2d": [
+      145,
+      523,
+      366,
+      835
+    ],
+    "shape": null,
+    "main_color": null,
+    "category": null,
+    "confidence": 1
+  }
+]

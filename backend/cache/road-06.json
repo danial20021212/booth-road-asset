@@ -1,0 +1,54 @@
+[
+  {
+    "label": "straight arrow road marking",
+    "box_2d": [
+      468,
+      479,
+      535,
+      534
+    ],
+    "shape": null,
+    "main_color": null,
+    "category": null,
+    "confidence": 0.99
+  },
+  {
+    "label": "right and straight arrow road marking",
+    "box_2d": [
+      482,
+      661,
+      589,
+      801
+    ],
+    "shape": null,
+    "main_color": null,
+    "category": null,
+    "confidence": 0.98
+  },
+  {
+    "label": "feeder pillar",
+    "box_2d": [
+      254,
+      600,
+      315,
+      616
+    ],
+    "shape": null,
+    "main_color": null,
+    "category": null,
+    "confidence": 0.85
+  },
+  {
+    "label": "streetlight",
+    "box_2d": [
+      111,
+      419,
+      303,
+      444
+    ],
+    "shape": null,
+    "main_color": null,
+    "category": null,
+    "confidence": 0.88
+  }
+]

@@ -1,0 +1,145 @@
+[
+  {
+    "label": "traffic sign",
+    "box_2d": [
+      520,
+      181,
+      578,
+      202
+    ],
+    "shape": "diamond",
+    "main_color": "orange",
+    "category": "warning",
+    "confidence": 0.85
+  },
+  {
+    "label": "traffic sign",
+    "box_2d": [
+      427,
+      315,
+      526,
+      376
+    ],
+    "shape": "rectangle",
+    "main_color": "orange",
+    "category": "warning",
+    "confidence": 0.96
+  },
+  {
+    "label": "streetlight",
+    "box_2d": [
+      144,
+      57,
+      681,
+      165
+    ],
+    "shape": null,
+    "main_color": null,
+    "category": null,
+    "confidence": 0.94
+  },
+  {
+    "label": "streetlight",
+    "box_2d": [
+      420,
+      415,
+      558,
+      439
+    ],
+    "shape": null,
+    "main_color": null,
+    "category": null,
+    "confidence": 0.78
+  },
+  {
+    "label": "streetlight",
+    "box_2d": [
+      353,
+      591,
+      567,
+      602
+    ],
+    "shape": null,
+    "main_color": null,
+    "category": null,
+    "confidence": 0.89
+  },
+  {
+    "label": "streetlight",
+    "box_2d": [
+      417,
+      583,
+      554,
+      590
+    ],
+    "shape": null,
+    "main_color": null,
+    "category": null,
+    "confidence": 0.76
+  },
+  {
+    "label": "streetlight",
+    "box_2d": [
+      461,
+      478,
+      537,
+      493
+    ],
+    "shape": null,
+    "main_color": null,
+    "category": null,
+    "confidence": 0.73
+  },
+  {
+    "label": "straight arrow road marking",
+    "box_2d": [
+      644,
+      498,
+      668,
+      513
+    ],
+    "shape": null,
+    "main_color": null,
+    "category": null,
+    "confidence": 0.95
+  },
+  {
+    "label": "straight arrow road marking",
+    "box_2d": [
+      650,
+      562,
+      678,
+      575
+    ],
+    "shape": null,
+    "main_color": null,
+    "category": null,
+    "confidence": 0.96
+  },
+  {
+    "label": "guardrail",
+    "box_2d": [
+      578,
+      0,
+      711,
+      359
+    ],
+    "shape": null,
+    "main_color": null,
+    "category": null,
+    "confidence": 0.93
+  },
+  {
+    "label": "guardrail",
+    "box_2d": [
+      572,
+      595,
+      811,
+      742
+    ],
+    "shape": null,
+    "main_color": null,
+    "category": null,
+    "confidence": 0.95
+  }
+]

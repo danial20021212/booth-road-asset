@@ -2,13 +2,8 @@ import React, { useEffect, useMemo, useRef, useState } from "react";
 import { detect, detectUpload } from "../api";
 import { describe } from "../constants";
 import ExampleThumbs from "./ExampleThumbs";
-import {
-  STATUS,
-  categoriesFor,
-  categoryOf,
-  compare,
-  itemInfo,
-} from "../lib/compare";
+import NumberToggle from "./NumberToggle";
+import { STATUS, categoriesFor, categoryOf, compare, itemInfo } from "../lib/compare";
 
 const clamp01 = (v) => Math.min(1, Math.max(0, v));
 const pct = (v) => `${v * 100}%`;
@@ -27,8 +22,8 @@ const Tag = ({ box, side, n, name, color, place }) => {
     place === "above"
       ? { top: pct(box.ymin), transform: "translate(-50%, calc(-100% - 4px))" }
       : place === "below"
-        ? { top: pct(box.ymax), transform: "translate(-50%, 4px)" }
-        : { top: pct(box.ymin), transform: "translate(-50%, 4px)" };
+      ? { top: pct(box.ymax), transform: "translate(-50%, 4px)" }
+      : { top: pct(box.ymin), transform: "translate(-50%, 4px)" };
   return (
     <span
       className="absolute flex cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-0.5 text-sm font-bold"
@@ -41,9 +36,7 @@ const Tag = ({ box, side, n, name, color, place }) => {
       }}
     >
       {n != null && (
-        <span
-          className={`rounded-full px-1.5 font-mono text-xs text-white ${isAi ? "bg-slate-950" : "bg-white/25"}`}
-        >
+        <span className={`rounded-full px-1.5 font-mono text-xs text-white ${isAi ? "bg-slate-950" : "bg-white/25"}`}>
           {n}
         </span>
       )}
@@ -70,6 +63,7 @@ const ChallengeModal = ({ image, ratio, kind = "assets", onClose }) => {
   const [error, setError] = useState("");
   const [selected, setSelected] = useState(null);
   const [view, setView] = useState("both"); // "both" | "mine" | "ai"
+  const [showNumbers, setShowNumbers] = useState(true); // result numbers on the tags
 
   const layerRef = useRef(null);
   const nextId = useRef(1);
@@ -82,19 +76,13 @@ const ChallengeModal = ({ image, ratio, kind = "assets", onClose }) => {
     };
   }, []);
 
-  const result = useMemo(
-    () => (mode === "compare" && ai ? compare(ai, mine) : null),
-    [mode, ai, mine],
-  );
+  const result = useMemo(() => (mode === "compare" && ai ? compare(ai, mine) : null), [mode, ai, mine]);
   const brushCat = categoryOf(brush);
 
   // ---- drawing ----
   const pointFrom = (e) => {
     const r = layerRef.current.getBoundingClientRect();
-    return {
-      x: clamp01((e.clientX - r.left) / r.width),
-      y: clamp01((e.clientY - r.top) / r.height),
-    };
+    return { x: clamp01((e.clientX - r.left) / r.width), y: clamp01((e.clientY - r.top) / r.height) };
   };
 
   const onDown = (e) => {
@@ -138,9 +126,7 @@ const ChallengeModal = ({ image, ratio, kind = "assets", onClose }) => {
     setBusy(true);
     try {
       // Sample frames use the saved result; an uploaded photo reuses the result from its first scan.
-      const detections = image.upload
-        ? await detectUpload(image.src, kind)
-        : await detect(image.id, kind);
+      const detections = image.upload ? await detectUpload(image.src, kind) : await detect(image.id, kind);
       if (!alive.current) return;
       setAi(detections);
       setMode("compare");
@@ -155,12 +141,8 @@ const ChallengeModal = ({ image, ratio, kind = "assets", onClose }) => {
     <div className="fixed inset-0 z-50 flex flex-col bg-slate-950 p-8 text-slate-100">
       <header className="mb-6 flex items-end justify-between">
         <div>
-          <p className="font-mono text-lg uppercase tracking-[0.3em] text-amber-400">
-            Challenge
-          </p>
-          <h1 className="text-5xl font-bold tracking-tight">
-            Can you beat the AI?
-          </h1>
+          <p className="font-mono text-lg uppercase tracking-[0.3em] text-amber-400">Challenge</p>
+          <h1 className="text-5xl font-bold tracking-tight">Can you beat the AI?</h1>
         </div>
         <button
           onClick={onClose}
@@ -184,10 +166,7 @@ const ChallengeModal = ({ image, ratio, kind = "assets", onClose }) => {
               className={`relative touch-none overflow-hidden rounded-2xl bg-slate-900 ring-1 ring-amber-500/40 ${
                 mode === "draw" ? "cursor-crosshair" : ""
               }`}
-              style={{
-                width: `min(100cqw, calc(100cqh * ${ratio}))`,
-                aspectRatio: ratio,
-              }}
+              style={{ width: `min(100cqw, calc(100cqh * ${ratio}))`, aspectRatio: ratio }}
             >
               <img
                 src={image.src}
@@ -248,15 +227,11 @@ const ChallengeModal = ({ image, ratio, kind = "assets", onClose }) => {
               {/* Compare mode: legend, then solid = yours, dashed = the AI's, each with a YOU or AI tag */}
               {result && (
                 <div className="pointer-events-none absolute right-4 top-4 z-30 flex gap-6 rounded-xl bg-slate-950/85 px-5 py-3 text-2xl font-bold text-white ring-1 ring-slate-600">
-                  <span
-                    className={`flex items-center gap-3 ${view === "ai" ? "opacity-30" : ""}`}
-                  >
+                  <span className={`flex items-center gap-3 ${view === "ai" ? "opacity-30" : ""}`}>
                     <span className="h-6 w-10 rounded-sm border-[3px] border-solid border-white" />
                     You
                   </span>
-                  <span
-                    className={`flex items-center gap-3 ${view === "mine" ? "opacity-30" : ""}`}
-                  >
+                  <span className={`flex items-center gap-3 ${view === "mine" ? "opacity-30" : ""}`}>
                     <span className="h-6 w-10 rounded-sm border-[3px] border-dashed border-white bg-white/20" />
                     AI
                   </span>
@@ -300,7 +275,7 @@ const ChallengeModal = ({ image, ratio, kind = "assets", onClose }) => {
                           <Tag
                             box={it.ai.box}
                             side="AI"
-                            n={it.key}
+                            n={showNumbers ? it.key : null}
                             name={on ? describe(it.ai).name : null}
                             color={aiColor}
                             place={it.ai.box.ymin < 0.05 ? "inside" : "above"}
@@ -319,7 +294,7 @@ const ChallengeModal = ({ image, ratio, kind = "assets", onClose }) => {
                           <Tag
                             box={it.me.box}
                             side="YOU"
-                            n={showAi ? null : it.key}
+                            n={showAi || !showNumbers ? null : it.key}
                             name={on ? categoryOf(it.me.group).name : null}
                             color={meColor}
                             place="below"
@@ -342,21 +317,11 @@ const ChallengeModal = ({ image, ratio, kind = "assets", onClose }) => {
           {mode === "draw" && (
             <>
               <div>
-                <p className="text-2xl font-semibold text-white">
-                  1. Pick what you're boxing
-                </p>
-                <p className="text-lg text-slate-400">
-                  2. Drag on the image to draw a box around it
-                </p>
+                <p className="text-2xl font-semibold text-white">1. Pick what you're boxing</p>
+                <p className="text-lg text-slate-400">2. Drag on the image to draw a box around it</p>
                 {/* The picked type's description. It sits here (not in each box) to leave room for the examples. */}
-                <p
-                  className="mt-2 text-lg font-semibold"
-                  style={{ color: brushCat.color }}
-                >
-                  {brushCat.name}:{" "}
-                  <span className="font-normal text-slate-300">
-                    {brushCat.hint}
-                  </span>
+                <p className="mt-2 text-lg font-semibold" style={{ color: brushCat.color }}>
+                  {brushCat.name}: <span className="font-normal text-slate-300">{brushCat.hint}</span>
                 </p>
               </div>
 
@@ -370,23 +335,15 @@ const ChallengeModal = ({ image, ratio, kind = "assets", onClose }) => {
                       key={c.group}
                       onClick={() => setBrush(c.group)}
                       className={`flex flex-col items-start rounded-xl border-2 px-3 py-2 text-left transition active:scale-95 ${
-                        on
-                          ? "bg-slate-800"
-                          : "border-transparent bg-slate-800/40 hover:bg-slate-800"
+                        on ? "bg-slate-800" : "border-transparent bg-slate-800/40 hover:bg-slate-800"
                       }`}
                       style={{ borderColor: on ? c.color : undefined }}
                     >
                       <span className="flex items-center gap-2 text-lg font-semibold text-white">
-                        <span
-                          className="h-3.5 w-3.5 shrink-0 rounded-full"
-                          style={{ background: c.color }}
-                        />
+                        <span className="h-3.5 w-3.5 shrink-0 rounded-full" style={{ background: c.color }} />
                         {c.name}
                       </span>
-                      <ExampleThumbs
-                        group={c.group}
-                        size={dense ? "h-11 w-11" : "h-14 w-14"}
-                      />
+                      <ExampleThumbs group={c.group} size={dense ? "h-11 w-11" : "h-14 w-14"} />
                     </button>
                   );
                 })}
@@ -394,10 +351,7 @@ const ChallengeModal = ({ image, ratio, kind = "assets", onClose }) => {
 
               <div className="flex items-center justify-between">
                 <p className="text-xl text-slate-300">
-                  Your boxes:{" "}
-                  <span className="font-mono font-bold text-amber-300">
-                    {mine.length}
-                  </span>
+                  Your boxes: <span className="font-mono font-bold text-amber-300">{mine.length}</span>
                 </p>
                 <div className="flex gap-2">
                   <button
@@ -424,11 +378,7 @@ const ChallengeModal = ({ image, ratio, kind = "assets", onClose }) => {
                 disabled={mine.length === 0 || busy}
                 className="rounded-2xl bg-amber-400 py-5 text-3xl font-bold text-slate-950 transition active:scale-95 disabled:opacity-40"
               >
-                {busy
-                  ? "AI is checking…"
-                  : mine.length === 0
-                    ? "Draw a box first"
-                    : "Compare with AI"}
+                {busy ? "AI is checking…" : mine.length === 0 ? "Draw a box first" : "Compare with AI"}
               </button>
             </>
           )}
@@ -439,26 +389,22 @@ const ChallengeModal = ({ image, ratio, kind = "assets", onClose }) => {
                 <p className="text-xl text-slate-400">You got right</p>
                 <p className="font-mono text-6xl font-bold text-amber-300">
                   {result.counts.match}
-                  <span className="text-3xl text-slate-500">
-                    {" "}
-                    / {ai.length}
-                  </span>
+                  <span className="text-3xl text-slate-500"> / {ai.length}</span>
                 </p>
                 <p className="text-xl text-slate-300">
                   {ai.length === 0
                     ? "The AI found nothing in this frame"
                     : `of the objects the AI found${
-                        result.counts.wrong
-                          ? `, ${result.counts.wrong} with the wrong type`
-                          : ""
+                        result.counts.wrong ? `, ${result.counts.wrong} with the wrong type` : ""
                       }${result.counts.extra ? `, plus ${result.counts.extra} the AI missed` : ""}`}
                 </p>
               </div>
 
               <div>
-                <p className="mb-2 text-base text-slate-500">
-                  Show on the image
-                </p>
+                <div className="mb-2 flex items-center justify-between gap-3">
+                  <p className="text-base text-slate-500">Show on the image</p>
+                  <NumberToggle on={showNumbers} onChange={setShowNumbers} accent="bg-amber-400" />
+                </div>
                 <div className="grid grid-cols-3 gap-2 rounded-2xl bg-slate-800 p-1.5">
                   {[
                     ["both", "Both"],
@@ -469,18 +415,14 @@ const ChallengeModal = ({ image, ratio, kind = "assets", onClose }) => {
                       key={k}
                       onClick={() => setView(k)}
                       className={`rounded-xl py-2.5 text-xl font-semibold transition active:scale-95 ${
-                        view === k
-                          ? "bg-amber-400 text-slate-950"
-                          : "text-slate-300"
+                        view === k ? "bg-amber-400 text-slate-950" : "text-slate-300"
                       }`}
                     >
                       {label}
                     </button>
                   ))}
                 </div>
-                <p className="mt-2 text-base text-slate-500">
-                  Tap a row below to find it on the image.
-                </p>
+                <p className="mt-2 text-base text-slate-500">Tap a row below to find it on the image.</p>
               </div>
 
               <ul className="min-h-0 flex-1 space-y-2 overflow-y-auto pr-1">
@@ -493,9 +435,7 @@ const ChallengeModal = ({ image, ratio, kind = "assets", onClose }) => {
                       <button
                         onClick={() => setSelected(on ? null : it.key)}
                         className={`flex w-full items-center gap-4 rounded-xl border-2 px-4 py-3 text-left transition active:scale-[0.98] ${
-                          on
-                            ? "bg-slate-800"
-                            : "border-transparent bg-slate-800/40 hover:bg-slate-800"
+                          on ? "bg-slate-800" : "border-transparent bg-slate-800/40 hover:bg-slate-800"
                         }`}
                         style={{ borderColor: on ? st.color : undefined }}
                       >
@@ -506,17 +446,10 @@ const ChallengeModal = ({ image, ratio, kind = "assets", onClose }) => {
                           {it.key}
                         </span>
                         <span className="min-w-0 flex-1">
-                          <span className="block truncate text-xl font-semibold text-white">
-                            {info.name}
-                          </span>
-                          <span className="block truncate text-base text-slate-400">
-                            {info.sub}
-                          </span>
+                          <span className="block truncate text-xl font-semibold text-white">{info.name}</span>
+                          <span className="block truncate text-base text-slate-400">{info.sub}</span>
                         </span>
-                        <span
-                          className="text-sm font-semibold"
-                          style={{ color: st.color }}
-                        >
+                        <span className="text-sm font-semibold" style={{ color: st.color }}>
                           {st.label}
                         </span>
                       </button>

@@ -1,0 +1,28 @@
+[
+  {
+    "label": "road patch",
+    "box_2d": [
+      560,
+      0,
+      957,
+      391
+    ],
+    "shape": null,
+    "main_color": null,
+    "category": null,
+    "confidence": 1
+  },
+  {
+    "label": "longitudinal crack",
+    "box_2d": [
+      593,
+      75,
+      955,
+      315
+    ],
+    "shape": null,
+    "main_color": null,
+    "category": null,
+    "confidence": 1
+  }
+]

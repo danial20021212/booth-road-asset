@@ -1,0 +1,210 @@
+[
+  {
+    "label": "traffic sign",
+    "box_2d": [
+      288,
+      51,
+      329,
+      71
+    ],
+    "shape": "diamond",
+    "main_color": "yellow",
+    "category": "warning",
+    "confidence": 0.9
+  },
+  {
+    "label": "traffic sign",
+    "box_2d": [
+      306,
+      569,
+      331,
+      587
+    ],
+    "shape": "rectangle",
+    "main_color": "blue",
+    "category": "informative",
+    "confidence": 0.9
+  },
+  {
+    "label": "guardrail",
+    "box_2d": [
+      346,
+      568,
+      365,
+      616
+    ],
+    "shape": null,
+    "main_color": null,
+    "category": null,
+    "confidence": 0.85
+  },
+  {
+    "label": "streetlight",
+    "box_2d": [
+      178,
+      434,
+      377,
+      474
+    ],
+    "shape": null,
+    "main_color": null,
+    "category": null,
+    "confidence": 0.95
+  },
+  {
+    "label": "streetlight",
+    "box_2d": [
+      215,
+      701,
+      316,
+      712
+    ],
+    "shape": null,
+    "main_color": null,
+    "category": null,
+    "confidence": 0.85
+  },
+  {
+    "label": "streetlight",
+    "box_2d": [
+      149,
+      945,
+      373,
+      972
+    ],
+    "shape": null,
+    "main_color": null,
+    "category": null,
+    "confidence": 0.95
+  },
+  {
+    "label": "streetlight",
+    "box_2d": [
+      0,
+      829,
+      535,
+      875
+    ],
+    "shape": null,
+    "main_color": null,
+    "category": null,
+    "confidence": 0.8
+  },
+  {
+    "label": "straight arrow road marking",
+    "box_2d": [
+      437,
+      456,
+      463,
+      537
+    ],
+    "shape": null,
+    "main_color": null,
+    "category": null,
+    "confidence": 0.95
+  },
+  {
+    "label": "straight arrow road marking",
+    "box_2d": [
+      457,
+      571,
+      487,
+      639
+    ],
+    "shape": null,
+    "main_color": null,
+    "category": null,
+    "confidence": 0.95
+  },
+  {
+    "label": "flexible bollard",
+    "box_2d": [
+      540,
+      385,
+      643,
+      405
+    ],
+    "shape": null,
+    "main_color": null,
+    "category": null,
+    "confidence": 0.95
+  },
+  {
+    "label": "flexible bollard",
+    "box_2d": [
+      465,
+      584,
+      535,
+      595
+    ],
+    "shape": null,
+    "main_color": null,
+    "category": null,
+    "confidence": 0.95
+  },
+  {
+    "label": "flexible bollard",
+    "box_2d": [
+      618,
+      603,
+      755,
+      631
+    ],
+    "shape": null,
+    "main_color": null,
+    "category": null,
+    "confidence": 0.95
+  },
+  {
+    "label": "flexible bollard",
+    "box_2d": [
+      572,
+      938,
+      691,
+      967
+    ],
+    "shape": null,
+    "main_color": null,
+    "category": null,
+    "confidence": 0.95
+  },
+  {
+    "label": "flexible bollard",
+    "box_2d": [
+      443,
+      937,
+      499,
+      951
+    ],
+    "shape": null,
+    "main_color": null,
+    "category": null,
+    "confidence": 0.9
+  },
+  {
+    "label": "flexible bollard",
+    "box_2d": [
+      393,
+      783,
+      431,
+      796
+    ],
+    "shape": null,
+    "main_color": null,
+    "category": null,
+    "confidence": 0.85
+  },
+  {
+    "label": "traffic sign",
+    "box_2d": [
+      306,
+      701,
+      329,
+      711
+    ],
+    "shape": "diamond",
+    "main_color": "yellow",
+    "category": "warning",
+    "confidence": 0.75
+  }
+]

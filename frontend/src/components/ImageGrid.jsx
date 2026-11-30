@@ -40,11 +40,12 @@ const Tile = ({ img, index, onPick }) => {
   );
 };
 
-const ImageGrid = ({ images, onPick }) => {
+// `offset` is how many frames came on earlier pages, so page 2 starts at 07.
+const ImageGrid = ({ images, onPick, offset = 0 }) => {
   return (
     <div className="grid h-full grid-cols-3 grid-rows-2 gap-6">
       {images.map((img, i) => (
-        <Tile key={img.id} img={img} index={i} onPick={onPick} />
+        <Tile key={img.id} img={img} index={i + offset} onPick={onPick} />
       ))}
     </div>
   );

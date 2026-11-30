@@ -3,78 +3,65 @@
     "label": "traffic sign",
     "box_2d": [
       146,
-      197,
+      198,
       241,
       241
     ],
     "shape": "diamond",
     "main_color": "yellow",
     "category": "warning",
-    "confidence": 0.99
+    "confidence": 0.98
   },
   {
     "label": "streetlight",
     "box_2d": [
-      85,
+      86,
       579,
-      281,
-      595
+      279,
+      594
     ],
     "shape": null,
     "main_color": null,
     "category": null,
-    "confidence": 0.96
+    "confidence": 0.95
   },
   {
     "label": "streetlight",
     "box_2d": [
-      156,
-      543,
-      261,
+      155,
+      544,
+      256,
       552
     ],
     "shape": null,
     "main_color": null,
     "category": null,
-    "confidence": 0.91
+    "confidence": 0.9
   },
   {
     "label": "streetlight",
     "box_2d": [
       176,
       533,
-      250,
+      248,
       539
     ],
     "shape": null,
     "main_color": null,
     "category": null,
-    "confidence": 0.85
+    "confidence": 0.8
   },
   {
     "label": "streetlight",
     "box_2d": [
-      185,
-      527,
+      186,
+      526,
       244,
-      532
+      531
     ],
     "shape": null,
     "main_color": null,
     "category": null,
-    "confidence": 0.78
-  },
-  {
-    "label": "streetlight",
-    "box_2d": [
-      191,
-      523,
-      242,
-      527
-    ],
-    "shape": null,
-    "main_color": null,
-    "category": null,
-    "confidence": 0.7
+    "confidence": 0.72
   }
 ]

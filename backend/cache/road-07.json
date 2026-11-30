@@ -1,0 +1,119 @@
+[
+  {
+    "label": "traffic sign",
+    "box_2d": [
+      126,
+      904,
+      272,
+      965
+    ],
+    "shape": "diamond",
+    "main_color": "yellow",
+    "category": "warning",
+    "confidence": 0.96
+  },
+  {
+    "label": "traffic sign",
+    "box_2d": [
+      274,
+      901,
+      426,
+      963
+    ],
+    "shape": "diamond",
+    "main_color": "yellow",
+    "category": "warning",
+    "confidence": 0.98
+  },
+  {
+    "label": "left turn arrow road marking",
+    "box_2d": [
+      461,
+      449,
+      513,
+      520
+    ],
+    "shape": null,
+    "main_color": null,
+    "category": null,
+    "confidence": 0.9
+  },
+  {
+    "label": "feeder pillar",
+    "box_2d": [
+      254,
+      654,
+      360,
+      687
+    ],
+    "shape": null,
+    "main_color": null,
+    "category": null,
+    "confidence": 0.89
+  },
+  {
+    "label": "guardrail",
+    "box_2d": [
+      287,
+      367,
+      329,
+      809
+    ],
+    "shape": null,
+    "main_color": null,
+    "category": null,
+    "confidence": 0.93
+  },
+  {
+    "label": "traffic island",
+    "box_2d": [
+      317,
+      456,
+      643,
+      1000
+    ],
+    "shape": null,
+    "main_color": null,
+    "category": null,
+    "confidence": 0.86
+  },
+  {
+    "label": "streetlight",
+    "box_2d": [
+      92,
+      793,
+      304,
+      804
+    ],
+    "shape": null,
+    "main_color": null,
+    "category": null,
+    "confidence": 0.88
+  },
+  {
+    "label": "streetlight",
+    "box_2d": [
+      191,
+      835,
+      308,
+      843
+    ],
+    "shape": null,
+    "main_color": null,
+    "category": null,
+    "confidence": 0.81
+  },
+  {
+    "label": "streetlight",
+    "box_2d": [
+      188,
+      769,
+      271,
+      775
+    ],
+    "shape": null,
+    "main_color": null,
+    "category": null,
+    "confidence": 0.77
+  }
+]

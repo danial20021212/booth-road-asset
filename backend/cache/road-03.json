@@ -1,11 +1,37 @@
 [
   {
+    "label": "guardrail",
+    "box_2d": [
+      278,
+      0,
+      476,
+      344
+    ],
+    "shape": null,
+    "main_color": null,
+    "category": null,
+    "confidence": 0.98
+  },
+  {
     "label": "traffic sign",
     "box_2d": [
-      373,
-      943,
-      540,
-      999
+      276,
+      785,
+      357,
+      818
+    ],
+    "shape": "rectangle",
+    "main_color": "yellow",
+    "category": "warning",
+    "confidence": 0.98
+  },
+  {
+    "label": "traffic sign",
+    "box_2d": [
+      374,
+      944,
+      543,
+      998
     ],
     "shape": "rectangle",
     "main_color": "yellow",
@@ -15,163 +41,215 @@
   {
     "label": "traffic sign",
     "box_2d": [
-      274,
-      783,
-      358,
-      820
+      209,
+      473,
+      241,
+      491
     ],
-    "shape": "rectangle",
+    "shape": "diamond",
     "main_color": "yellow",
     "category": "warning",
-    "confidence": 0.98
+    "confidence": 0.93
   },
   {
     "label": "traffic sign",
     "box_2d": [
-      208,
-      471,
-      241,
+      243,
+      472,
+      273,
       490
     ],
     "shape": "diamond",
     "main_color": "yellow",
     "category": "warning",
-    "confidence": 0.94
+    "confidence": 0.93
   },
   {
     "label": "traffic sign",
     "box_2d": [
-      242,
-      471,
-      272,
-      489
-    ],
-    "shape": "diamond",
-    "main_color": "yellow",
-    "category": "warning",
-    "confidence": 0.94
-  },
-  {
-    "label": "traffic sign",
-    "box_2d": [
-      245,
-      305,
+      247,
+      306,
       267,
-      340
+      339
     ],
     "shape": "rectangle",
     "main_color": "yellow",
     "category": "warning",
-    "confidence": 0.88
+    "confidence": 0.85
   },
   {
-    "label": "guardrail",
+    "label": "streetlight",
     "box_2d": [
-      278,
-      0,
-      474,
-      347
+      27,
+      467,
+      294,
+      483
     ],
     "shape": null,
     "main_color": null,
     "category": null,
-    "confidence": 0.98
+    "confidence": 0.95
   },
   {
-    "label": "guardrail",
+    "label": "streetlight",
     "box_2d": [
-      273,
-      491,
-      323,
-      780
+      70,
+      550,
+      291,
+      565
+    ],
+    "shape": null,
+    "main_color": null,
+    "category": null,
+    "confidence": 0.94
+  },
+  {
+    "label": "streetlight",
+    "box_2d": [
+      129,
+      484,
+      274,
+      493
     ],
     "shape": null,
     "main_color": null,
     "category": null,
     "confidence": 0.85
+  },
+  {
+    "label": "streetlight",
+    "box_2d": [
+      132,
+      718,
+      295,
+      725
+    ],
+    "shape": null,
+    "main_color": null,
+    "category": null,
+    "confidence": 0.84
+  },
+  {
+    "label": "streetlight",
+    "box_2d": [
+      216,
+      913,
+      337,
+      920
+    ],
+    "shape": null,
+    "main_color": null,
+    "category": null,
+    "confidence": 0.8
+  },
+  {
+    "label": "streetlight",
+    "box_2d": [
+      179,
+      372,
+      267,
+      378
+    ],
+    "shape": null,
+    "main_color": null,
+    "category": null,
+    "confidence": 0.81
+  },
+  {
+    "label": "streetlight",
+    "box_2d": [
+      191,
+      368,
+      266,
+      373
+    ],
+    "shape": null,
+    "main_color": null,
+    "category": null,
+    "confidence": 0.77
   },
   {
     "label": "traffic island",
     "box_2d": [
-      271,
-      422,
-      323,
-      466
+      269,
+      424,
+      322,
+      471
     ],
     "shape": null,
     "main_color": null,
     "category": null,
-    "confidence": 0.89
+    "confidence": 0.87
   },
   {
     "label": "flexible bollard",
     "box_2d": [
-      264,
-      336,
+      263,
+      331,
       319,
-      439
+      441
     ],
     "shape": null,
     "main_color": null,
     "category": null,
-    "confidence": 0.89
-  },
-  {
-    "label": "flexible bollard",
-    "box_2d": [
-      298,
-      458,
-      316,
-      462
-    ],
-    "shape": null,
-    "main_color": null,
-    "category": null,
-    "confidence": 0.87
-  },
-  {
-    "label": "flexible bollard",
-    "box_2d": [
-      295,
-      480,
-      313,
-      485
-    ],
-    "shape": null,
-    "main_color": null,
-    "category": null,
-    "confidence": 0.87
-  },
-  {
-    "label": "flexible bollard",
-    "box_2d": [
-      292,
-      503,
-      312,
-      508
-    ],
-    "shape": null,
-    "main_color": null,
-    "category": null,
-    "confidence": 0.86
-  },
-  {
-    "label": "flexible bollard",
-    "box_2d": [
-      292,
-      526,
-      310,
-      530
-    ],
-    "shape": null,
-    "main_color": null,
-    "category": null,
-    "confidence": 0.85
+    "confidence": 0.88
   },
   {
     "label": "flexible bollard",
     "box_2d": [
       290,
+      458,
+      316,
+      463
+    ],
+    "shape": null,
+    "main_color": null,
+    "category": null,
+    "confidence": 0.85
+  },
+  {
+    "label": "flexible bollard",
+    "box_2d": [
+      289,
+      480,
+      313,
+      486
+    ],
+    "shape": null,
+    "main_color": null,
+    "category": null,
+    "confidence": 0.85
+  },
+  {
+    "label": "flexible bollard",
+    "box_2d": [
+      285,
+      503,
+      311,
+      508
+    ],
+    "shape": null,
+    "main_color": null,
+    "category": null,
+    "confidence": 0.85
+  },
+  {
+    "label": "flexible bollard",
+    "box_2d": [
+      284,
+      526,
+      310,
+      531
+    ],
+    "shape": null,
+    "main_color": null,
+    "category": null,
+    "confidence": 0.84
+  },
+  {
+    "label": "flexible bollard",
+    "box_2d": [
+      284,
       549,
       309,
       554
@@ -179,14 +257,14 @@
     "shape": null,
     "main_color": null,
     "category": null,
-    "confidence": 0.85
+    "confidence": 0.84
   },
   {
     "label": "flexible bollard",
     "box_2d": [
-      290,
-      572,
-      308,
+      284,
+      571,
+      309,
       576
     ],
     "shape": null,
@@ -197,20 +275,20 @@
   {
     "label": "flexible bollard",
     "box_2d": [
-      290,
+      285,
       594,
-      307,
+      308,
       599
     ],
     "shape": null,
     "main_color": null,
     "category": null,
-    "confidence": 0.83
+    "confidence": 0.84
   },
   {
     "label": "flexible bollard",
     "box_2d": [
-      291,
+      284,
       616,
       308,
       621
@@ -223,10 +301,10 @@
   {
     "label": "flexible bollard",
     "box_2d": [
-      291,
-      635,
-      309,
-      640
+      285,
+      637,
+      308,
+      642
     ],
     "shape": null,
     "main_color": null,
@@ -234,107 +312,16 @@
     "confidence": 0.82
   },
   {
-    "label": "flexible bollard",
+    "label": "guardrail",
     "box_2d": [
-      294,
-      651,
-      310,
-      655
-    ],
-    "shape": null,
-    "main_color": null,
-    "category": null,
-    "confidence": 0.81
-  },
-  {
-    "label": "streetlight",
-    "box_2d": [
-      25,
-      466,
-      286,
-      483
-    ],
-    "shape": null,
-    "main_color": null,
-    "category": null,
-    "confidence": 0.96
-  },
-  {
-    "label": "streetlight",
-    "box_2d": [
-      68,
-      550,
-      279,
-      565
-    ],
-    "shape": null,
-    "main_color": null,
-    "category": null,
-    "confidence": 0.95
-  },
-  {
-    "label": "streetlight",
-    "box_2d": [
-      128,
-      484,
       272,
-      493
+      490,
+      319,
+      777
     ],
     "shape": null,
     "main_color": null,
     "category": null,
-    "confidence": 0.9
-  },
-  {
-    "label": "streetlight",
-    "box_2d": [
-      132,
-      718,
-      303,
-      725
-    ],
-    "shape": null,
-    "main_color": null,
-    "category": null,
-    "confidence": 0.89
-  },
-  {
-    "label": "streetlight",
-    "box_2d": [
-      213,
-      912,
-      344,
-      920
-    ],
-    "shape": null,
-    "main_color": null,
-    "category": null,
-    "confidence": 0.85
-  },
-  {
-    "label": "streetlight",
-    "box_2d": [
-      177,
-      371,
-      267,
-      378
-    ],
-    "shape": null,
-    "main_color": null,
-    "category": null,
-    "confidence": 0.82
-  },
-  {
-    "label": "streetlight",
-    "box_2d": [
-      190,
-      367,
-      267,
-      373
-    ],
-    "shape": null,
-    "main_color": null,
-    "category": null,
-    "confidence": 0.78
+    "confidence": 0.86
   }
 ]
