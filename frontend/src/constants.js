@@ -1,5 +1,5 @@
 // Seconds of no interaction before the demo returns to the home screen.
-export const IDLE_RESET_MS = 45_000;
+export const IDLE_RESET_MS = 30 * 60 * 1000;
 
 // Minimum time the scan animation plays, so it feels intentional even if the API is instant.
 export const MIN_SCAN_MS = 2200;

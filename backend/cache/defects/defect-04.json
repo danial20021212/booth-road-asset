@@ -1,5 +1,18 @@
 [
   {
+    "label": "longitudinal crack",
+    "box_2d": [
+      794,
+      251,
+      930,
+      307
+    ],
+    "shape": null,
+    "main_color": null,
+    "category": null,
+    "confidence": 1
+  },
+  {
     "label": "crocodile crack",
     "box_2d": [
       687,
@@ -15,10 +28,23 @@
   {
     "label": "crocodile crack",
     "box_2d": [
-      716,
-      570,
-      949,
-      774
+      736,
+      595,
+      969,
+      715
+    ],
+    "shape": null,
+    "main_color": null,
+    "category": null,
+    "confidence": 1
+  },
+  {
+    "label": "crocodile crack",
+    "box_2d": [
+      753,
+      464,
+      855,
+      532
     ],
     "shape": null,
     "main_color": null,
@@ -28,10 +54,10 @@
   {
     "label": "longitudinal crack",
     "box_2d": [
-      794,
-      251,
-      930,
-      307
+      716,
+      532,
+      973,
+      595
     ],
     "shape": null,
     "main_color": null,
@@ -39,12 +65,12 @@
     "confidence": 1
   },
   {
-    "label": "road patch",
+    "label": "crocodile crack",
     "box_2d": [
-      564,
-      630,
-      602,
-      694
+      713,
+      763,
+      946,
+      984
     ],
     "shape": null,
     "main_color": null,

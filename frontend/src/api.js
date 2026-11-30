@@ -163,3 +163,66 @@ export async function detectUpload(dataUrl, kind = "assets") {
   if (remaining > 0) await sleep(remaining);
   return detections;
 }
+
+// ---------- Admin: editing the saved boxes ----------
+// The server only accepts these when ADMIN_KEY is set in its .env and the same key is sent here.
+
+const KEY_NAME = "booth-admin-key";
+
+// The key is remembered for this browser tab only, so you don't retype it for every frame.
+export const getAdminKey = () => {
+  try {
+    return sessionStorage.getItem(KEY_NAME) || "";
+  } catch {
+    return "";
+  }
+};
+
+export const rememberAdminKey = (key) => {
+  try {
+    sessionStorage.setItem(KEY_NAME, key);
+  } catch {
+    /* storage can be blocked, the key just won't be remembered */
+  }
+};
+
+async function failFrom(res, fallback) {
+  let message = "";
+  try {
+    message = (await res.json()).error;
+  } catch {
+    /* the server sent no JSON */
+  }
+  return Object.assign(new Error(message || `${fallback} (${res.status})`), { status: res.status });
+}
+
+// Resolves if the key is right, otherwise throws with the server's reason.
+export async function checkAdminKey(key) {
+  if (USE_MOCK) throw new Error("Editing needs the real server (USE_MOCK is on)");
+  const res = await fetch(`${API_BASE}/api/admin/check`, { headers: { "x-admin-key": key, ...NGROK_SKIP } });
+  if (!res.ok) throw await failFrom(res, "Key check failed");
+  return true;
+}
+
+// The editor's boxes (0..1 coordinates) -> the format saved in the cache (box_2d on a 0..1000 scale).
+const toRaw = (b) => ({
+  label: b.label,
+  box_2d: [b.box.ymin, b.box.xmin, b.box.ymax, b.box.xmax].map((v) => Math.round(clamp01(v) * 1000)),
+  shape: b.shape ?? null,
+  main_color: b.main_color ?? null,
+  category: b.category ?? null,
+  confidence: b.confidence ?? 1,
+});
+
+// Replaces the saved result for one sample frame. Returns the boxes ready to show (sorted and numbered).
+export async function saveDetections(kind, imageId, boxes, key) {
+  if (USE_MOCK) throw new Error("Editing needs the real server (USE_MOCK is on)");
+  const raw = boxes.map(toRaw);
+  const res = await fetch(`${API_BASE}/api/detections/${kind}/${imageId}`, {
+    method: "PUT",
+    headers: { "Content-Type": "application/json", "x-admin-key": key, ...NGROK_SKIP },
+    body: JSON.stringify({ detections: raw }),
+  });
+  if (!res.ok) throw await failFrom(res, "Save failed");
+  return prepare(raw);
+}

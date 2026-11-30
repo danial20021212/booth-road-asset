@@ -1,0 +1,106 @@
+[
+  {
+    "label": "road patch",
+    "box_2d": [
+      467,
+      450,
+      523,
+      594
+    ],
+    "shape": null,
+    "main_color": null,
+    "category": null,
+    "confidence": 1
+  },
+  {
+    "label": "road patch",
+    "box_2d": [
+      471,
+      575,
+      514,
+      702
+    ],
+    "shape": null,
+    "main_color": null,
+    "category": null,
+    "confidence": 1
+  },
+  {
+    "label": "road patch",
+    "box_2d": [
+      495,
+      396,
+      520,
+      442
+    ],
+    "shape": null,
+    "main_color": null,
+    "category": null,
+    "confidence": 1
+  },
+  {
+    "label": "road patch",
+    "box_2d": [
+      456,
+      470,
+      471,
+      536
+    ],
+    "shape": null,
+    "main_color": null,
+    "category": null,
+    "confidence": 1
+  },
+  {
+    "label": "road patch",
+    "box_2d": [
+      570,
+      721,
+      619,
+      805
+    ],
+    "shape": null,
+    "main_color": null,
+    "category": null,
+    "confidence": 1
+  },
+  {
+    "label": "road patch",
+    "box_2d": [
+      744,
+      650,
+      864,
+      777
+    ],
+    "shape": null,
+    "main_color": null,
+    "category": null,
+    "confidence": 1
+  },
+  {
+    "label": "road patch",
+    "box_2d": [
+      628,
+      518,
+      770,
+      677
+    ],
+    "shape": null,
+    "main_color": null,
+    "category": null,
+    "confidence": 1
+  },
+  {
+    "label": "crocodile crack",
+    "box_2d": [
+      652,
+      440,
+      907,
+      668
+    ],
+    "shape": null,
+    "main_color": null,
+    "category": null,
+    "confidence": 1
+  }
+]

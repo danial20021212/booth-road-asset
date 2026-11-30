@@ -1,63 +1,11 @@
 [
   {
-    "label": "road patch",
+    "label": "crocodile crack",
     "box_2d": [
-      646,
-      359,
-      759,
-      475
-    ],
-    "shape": null,
-    "main_color": null,
-    "category": null,
-    "confidence": 1
-  },
-  {
-    "label": "potholes",
-    "box_2d": [
-      604,
-      364,
-      641,
-      442
-    ],
-    "shape": null,
-    "main_color": null,
-    "category": null,
-    "confidence": 1
-  },
-  {
-    "label": "road patch",
-    "box_2d": [
-      593,
-      646,
-      666,
-      766
-    ],
-    "shape": null,
-    "main_color": null,
-    "category": null,
-    "confidence": 1
-  },
-  {
-    "label": "road patch",
-    "box_2d": [
-      767,
-      489,
-      941,
-      679
-    ],
-    "shape": null,
-    "main_color": null,
-    "category": null,
-    "confidence": 1
-  },
-  {
-    "label": "road patch",
-    "box_2d": [
-      489,
-      583,
-      509,
-      631
+      616,
+      395,
+      645,
+      425
     ],
     "shape": null,
     "main_color": null,
@@ -93,10 +41,88 @@
   {
     "label": "crocodile crack",
     "box_2d": [
-      683,
-      719,
-      994,
-      998
+      670,
+      660,
+      981,
+      939
+    ],
+    "shape": null,
+    "main_color": null,
+    "category": null,
+    "confidence": 1
+  },
+  {
+    "label": "road patch",
+    "box_2d": [
+      646,
+      359,
+      759,
+      475
+    ],
+    "shape": null,
+    "main_color": null,
+    "category": null,
+    "confidence": 1
+  },
+  {
+    "label": "road patch",
+    "box_2d": [
+      767,
+      489,
+      979,
+      782
+    ],
+    "shape": null,
+    "main_color": null,
+    "category": null,
+    "confidence": 1
+  },
+  {
+    "label": "road patch",
+    "box_2d": [
+      489,
+      583,
+      509,
+      631
+    ],
+    "shape": null,
+    "main_color": null,
+    "category": null,
+    "confidence": 1
+  },
+  {
+    "label": "road patch",
+    "box_2d": [
+      593,
+      646,
+      666,
+      766
+    ],
+    "shape": null,
+    "main_color": null,
+    "category": null,
+    "confidence": 1
+  },
+  {
+    "label": "road patch",
+    "box_2d": [
+      537,
+      604,
+      568,
+      658
+    ],
+    "shape": null,
+    "main_color": null,
+    "category": null,
+    "confidence": 1
+  },
+  {
+    "label": "crocodile crack",
+    "box_2d": [
+      544,
+      359,
+      614,
+      520
     ],
     "shape": null,
     "main_color": null,

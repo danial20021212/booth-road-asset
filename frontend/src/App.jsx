@@ -14,9 +14,16 @@ import ChallengeModal from "./components/ChallengeModal";
 import UploadBar from "./components/UploadBar";
 import NumberToggle from "./components/NumberToggle";
 import PageControls from "./components/PageControls";
+import EditorModal from "./components/EditorModal";
 
 const FRAMES = { assets: IMAGES, defects: DEFECT_IMAGES };
 const PAGE_SIZE = 6; // the grid is 3 x 2
+
+// Open the site with ?admin on the end of the address (for example https://your-site.vercel.app/?admin)
+// to show the "Edit boxes" button. Visitors never see it. The server still needs the admin key to save.
+const IS_ADMIN =
+  typeof window !== "undefined" &&
+  new URLSearchParams(window.location.search).has("admin");
 
 // kind: null (home) -> "assets" | "defects"
 // phase: "select" -> "ready" -> "scanning" -> "result"
@@ -33,6 +40,7 @@ const App = () => {
   const [showNumbers, setShowNumbers] = useState(true); // numbers on the boxes
   const [error, setError] = useState("");
   const [challengeOpen, setChallengeOpen] = useState(false);
+  const [editorOpen, setEditorOpen] = useState(false);
   const [pickerOpen, setPickerOpen] = useState(false); // the file dialog is open, so don't reset to Home
   const runId = useRef(0); // lets us ignore a detection that finishes after the visitor moved on
 
@@ -57,6 +65,7 @@ const App = () => {
     setSelected(null);
     setError("");
     setChallengeOpen(false);
+    setEditorOpen(false);
     clearUploads(); // forget any uploaded photo's result
     setPickerOpen(false);
   }, []);
@@ -89,7 +98,9 @@ const App = () => {
     clearResults();
     setPhase("scanning");
     try {
-      const result = image.upload ? await detectUpload(image.src, kind) : await detect(image.id, kind);
+      const result = image.upload
+        ? await detectUpload(image.src, kind)
+        : await detect(image.id, kind);
       if (myRun !== runId.current) return;
       setDetections(result);
       setActiveGroups(new Set(result.map((d) => describe(d).group)));
@@ -100,8 +111,8 @@ const App = () => {
         e.status === 429
           ? "Too many uploads right now. Please wait a minute and try again."
           : e.status === 403
-          ? "Photo uploads are switched off at this booth."
-          : "Something went wrong. Please try again."
+            ? "Photo uploads are switched off at this booth."
+            : "Something went wrong. Please try again.",
       );
       setPhase("ready");
     }
@@ -127,6 +138,14 @@ const App = () => {
     if (selectedDet && describe(selectedDet).group === group) setSelected(null);
   };
 
+  // The editor saved new boxes for this frame: show them on the results screen straight away.
+  const applyEdited = (list) => {
+    setDetections(list);
+    setVisibleCount(list.length);
+    setActiveGroups(new Set(list.map((d) => describe(d).group)));
+    setSelected(null);
+  };
+
   const onGrid = kind !== null && phase === "select";
 
   return (
@@ -138,7 +157,11 @@ const App = () => {
             {cfg ? cfg.eyebrow : "AI Road Inspection"}
           </p>
           <h1 className="text-5xl font-bold tracking-tight">
-            {!cfg ? "What should the AI inspect?" : onGrid ? cfg.selectTitle : image.title}
+            {!cfg
+              ? "What should the AI inspect?"
+              : onGrid
+                ? cfg.selectTitle
+                : image.title}
           </h1>
         </div>
         {kind !== null && (
@@ -160,7 +183,10 @@ const App = () => {
             <div className="min-h-0 flex-1">
               <ImageGrid
                 key={`${kind}-${page}`}
-                images={FRAMES[kind].slice(page * PAGE_SIZE, (page + 1) * PAGE_SIZE)}
+                images={FRAMES[kind].slice(
+                  page * PAGE_SIZE,
+                  (page + 1) * PAGE_SIZE,
+                )}
                 offset={page * PAGE_SIZE}
                 onPick={pick}
               />
@@ -230,23 +256,50 @@ const App = () => {
                 <>
                   <div className="flex items-center justify-between gap-3">
                     <div className="flex items-baseline gap-3">
-                      <p className="font-mono text-6xl font-bold text-cyan-400">{revealed.length}</p>
+                      <p className="font-mono text-6xl font-bold text-cyan-400">
+                        {revealed.length}
+                      </p>
                       <p className="text-2xl text-slate-300">
-                        road {detections.length === 1 ? cfg.noun[0] : cfg.noun[1]} found
+                        road{" "}
+                        {detections.length === 1 ? cfg.noun[0] : cfg.noun[1]}{" "}
+                        found
                       </p>
                     </div>
                     <NumberToggle on={showNumbers} onChange={setShowNumbers} />
                   </div>
 
-                  <ClassChips detections={revealed} activeGroups={activeGroups} onToggle={toggleGroup} />
+                  <ClassChips
+                    detections={revealed}
+                    activeGroups={activeGroups}
+                    onToggle={toggleGroup}
+                  />
 
                   {selectedDet ? (
-                    <Spotlight det={selectedDet} src={image.src} ratio={ratio} />
+                    <Spotlight
+                      det={selectedDet}
+                      src={image.src}
+                      ratio={ratio}
+                    />
                   ) : (
-                    <p className="text-lg text-slate-500">Tap a box or a row to zoom in on it</p>
+                    <p className="text-lg text-slate-500">
+                      Tap a box or a row to zoom in on it
+                    </p>
                   )}
 
-                  <DetectionList detections={shown} selected={selected} onSelect={setSelected} />
+                  <DetectionList
+                    detections={shown}
+                    selected={selected}
+                    onSelect={setSelected}
+                  />
+
+                  {IS_ADMIN && !image.upload && (
+                    <button
+                      onClick={() => setEditorOpen(true)}
+                      className="rounded-2xl border-2 border-dashed border-emerald-400 bg-emerald-400/10 py-3 text-xl font-semibold text-emerald-300 transition hover:bg-emerald-400/20 active:scale-95"
+                    >
+                      ✎ Edit boxes (admin)
+                    </button>
+                  )}
 
                   <div className="grid grid-cols-2 gap-3">
                     <button
@@ -270,7 +323,23 @@ const App = () => {
       </main>
 
       {challengeOpen && image && (
-        <ChallengeModal image={image} ratio={ratio} kind={kind} onClose={() => setChallengeOpen(false)} />
+        <ChallengeModal
+          image={image}
+          ratio={ratio}
+          kind={kind}
+          onClose={() => setChallengeOpen(false)}
+        />
+      )}
+
+      {editorOpen && image && !image.upload && (
+        <EditorModal
+          image={image}
+          ratio={ratio}
+          kind={kind}
+          detections={detections}
+          onSaved={applyEdited}
+          onClose={() => setEditorOpen(false)}
+        />
       )}
     </div>
   );

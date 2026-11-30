@@ -16,6 +16,19 @@
     "label": "traffic sign",
     "box_2d": [
       306,
+      701,
+      329,
+      711
+    ],
+    "shape": "diamond",
+    "main_color": "yellow",
+    "category": "warning",
+    "confidence": 0.75
+  },
+  {
+    "label": "traffic sign",
+    "box_2d": [
+      306,
       569,
       331,
       587
@@ -24,71 +37,6 @@
     "main_color": "blue",
     "category": "informative",
     "confidence": 0.9
-  },
-  {
-    "label": "guardrail",
-    "box_2d": [
-      346,
-      568,
-      365,
-      616
-    ],
-    "shape": null,
-    "main_color": null,
-    "category": null,
-    "confidence": 0.85
-  },
-  {
-    "label": "streetlight",
-    "box_2d": [
-      178,
-      434,
-      377,
-      474
-    ],
-    "shape": null,
-    "main_color": null,
-    "category": null,
-    "confidence": 0.95
-  },
-  {
-    "label": "streetlight",
-    "box_2d": [
-      215,
-      701,
-      316,
-      712
-    ],
-    "shape": null,
-    "main_color": null,
-    "category": null,
-    "confidence": 0.85
-  },
-  {
-    "label": "streetlight",
-    "box_2d": [
-      149,
-      945,
-      373,
-      972
-    ],
-    "shape": null,
-    "main_color": null,
-    "category": null,
-    "confidence": 0.95
-  },
-  {
-    "label": "streetlight",
-    "box_2d": [
-      0,
-      829,
-      535,
-      875
-    ],
-    "shape": null,
-    "main_color": null,
-    "category": null,
-    "confidence": 0.8
   },
   {
     "label": "straight arrow road marking",
@@ -158,15 +106,15 @@
   {
     "label": "flexible bollard",
     "box_2d": [
-      572,
-      938,
-      691,
-      967
+      393,
+      783,
+      431,
+      796
     ],
     "shape": null,
     "main_color": null,
     "category": null,
-    "confidence": 0.95
+    "confidence": 0.85
   },
   {
     "label": "flexible bollard",
@@ -184,10 +132,36 @@
   {
     "label": "flexible bollard",
     "box_2d": [
-      393,
-      783,
-      431,
-      796
+      572,
+      938,
+      691,
+      967
+    ],
+    "shape": null,
+    "main_color": null,
+    "category": null,
+    "confidence": 0.95
+  },
+  {
+    "label": "streetlight",
+    "box_2d": [
+      178,
+      434,
+      377,
+      474
+    ],
+    "shape": null,
+    "main_color": null,
+    "category": null,
+    "confidence": 0.95
+  },
+  {
+    "label": "streetlight",
+    "box_2d": [
+      215,
+      701,
+      316,
+      712
     ],
     "shape": null,
     "main_color": null,
@@ -195,16 +169,55 @@
     "confidence": 0.85
   },
   {
-    "label": "traffic sign",
+    "label": "streetlight",
     "box_2d": [
-      306,
-      701,
-      329,
-      711
+      0,
+      829,
+      535,
+      875
     ],
-    "shape": "diamond",
-    "main_color": "yellow",
-    "category": "warning",
-    "confidence": 0.75
+    "shape": null,
+    "main_color": null,
+    "category": null,
+    "confidence": 0.8
+  },
+  {
+    "label": "streetlight",
+    "box_2d": [
+      149,
+      945,
+      373,
+      972
+    ],
+    "shape": null,
+    "main_color": null,
+    "category": null,
+    "confidence": 0.95
+  },
+  {
+    "label": "guardrail",
+    "box_2d": [
+      346,
+      568,
+      365,
+      616
+    ],
+    "shape": null,
+    "main_color": null,
+    "category": null,
+    "confidence": 0.85
+  },
+  {
+    "label": "traffic island",
+    "box_2d": [
+      455,
+      566,
+      851,
+      995
+    ],
+    "shape": null,
+    "main_color": null,
+    "category": null,
+    "confidence": 1
   }
 ]

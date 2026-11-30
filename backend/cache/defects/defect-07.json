@@ -2,10 +2,23 @@
   {
     "label": "potholes",
     "box_2d": [
-      781,
-      354,
-      942,
-      767
+      232,
+      102,
+      279,
+      277
+    ],
+    "shape": null,
+    "main_color": null,
+    "category": null,
+    "confidence": 1
+  },
+  {
+    "label": "potholes",
+    "box_2d": [
+      158,
+      151,
+      209,
+      271
     ],
     "shape": null,
     "main_color": null,
@@ -28,10 +41,36 @@
   {
     "label": "potholes",
     "box_2d": [
-      232,
-      102,
-      279,
-      277
+      781,
+      354,
+      942,
+      767
+    ],
+    "shape": null,
+    "main_color": null,
+    "category": null,
+    "confidence": 1
+  },
+  {
+    "label": "road patch",
+    "box_2d": [
+      178,
+      3,
+      250,
+      363
+    ],
+    "shape": null,
+    "main_color": null,
+    "category": null,
+    "confidence": 1
+  },
+  {
+    "label": "road patch",
+    "box_2d": [
+      148,
+      144,
+      191,
+      289
     ],
     "shape": null,
     "main_color": null,

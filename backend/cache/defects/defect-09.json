@@ -2,23 +2,10 @@
   {
     "label": "longitudinal crack",
     "box_2d": [
-      615,
-      405,
-      746,
-      453
-    ],
-    "shape": null,
-    "main_color": null,
-    "category": null,
-    "confidence": 1
-  },
-  {
-    "label": "longitudinal crack",
-    "box_2d": [
-      764,
-      325,
-      930,
-      403
+      790,
+      110,
+      955,
+      222
     ],
     "shape": null,
     "main_color": null,
@@ -41,10 +28,36 @@
   {
     "label": "longitudinal crack",
     "box_2d": [
-      790,
-      158,
-      895,
-      222
+      764,
+      325,
+      930,
+      403
+    ],
+    "shape": null,
+    "main_color": null,
+    "category": null,
+    "confidence": 1
+  },
+  {
+    "label": "longitudinal crack",
+    "box_2d": [
+      615,
+      405,
+      746,
+      453
+    ],
+    "shape": null,
+    "main_color": null,
+    "category": null,
+    "confidence": 1
+  },
+  {
+    "label": "longitudinal crack",
+    "box_2d": [
+      538,
+      301,
+      662,
+      373
     ],
     "shape": null,
     "main_color": null,
